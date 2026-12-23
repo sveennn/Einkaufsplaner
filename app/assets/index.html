@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110f18">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Einkaufsplaner</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <header class="top">
+      <div class="wordmark"><span class="brand-icon" id="brand-icon" aria-hidden="true"></span><span>Einkaufsplaner</span></div>
+      <div class="top-actions">
+        <button class="icon-button favorite-button" type="button" data-action="favorites" aria-label="Favoriten öffnen" id="favorites-icon"></button>
+        <button class="icon-button info-button" type="button" data-action="info" aria-label="Informationen zur App" id="info-icon"></button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Ansichten">
+      <button type="button" data-action="list" id="list-tab"></button>
+      <button type="button" data-action="shop" id="shop-tab"></button>
+    </nav>
+    <main>
+      <section id="list-page" class="page" aria-labelledby="list-title">
+        <div class="heading">
+          <h1 id="list-title">Deine Einkaufsliste</h1>
+          <p>Was brauchst du beim nächsten Einkauf?</p>
+        </div>
+        <form id="entry-form" class="form-card" autocomplete="off">
+          <label for="product">Produkt</label>
+          <input id="product" name="product" maxlength="100" type="text" placeholder="z. B. Spaghetti" required>
+          <div class="input-row">
+            <div><label for="amount">Menge</label><input id="amount" name="amount" type="text" inputmode="decimal" value="1" maxlength="12" required></div>
+            <div><label for="unit">Einheit</label><select id="unit" name="unit"></select></div>
+          </div>
+          <p class="error" id="entry-error" role="alert" hidden></p>
+          <button class="add-button" type="submit" id="add-button"></button>
+        </form>
+        <section id="suggestions" aria-labelledby="suggestion-title" hidden>
+          <div class="section-title"><h2 id="suggestion-title">Erneut hinzufügen</h2></div>
+          <div id="suggestion-items" class="items"></div>
+        </section>
+        <section aria-labelledby="items-title">
+          <div class="section-title">
+            <h2 id="items-title">Auf deiner Liste</h2>
+            <div class="list-actions">
+              <span id="list-count" class="count"></span>
+              <button id="clear-list" class="text-button" type="button" data-action="clear" hidden>Liste leeren</button>
+            </div>
+          </div>
+          <div id="input-items"></div>
+        </section>
+      </section>
+      <section id="shop-page" class="page" aria-labelledby="shop-title" hidden>
+        <div class="heading">
+          <h1 id="shop-title">Dein Einkauf</h1>
+          <p id="shop-subtitle">Nach Abteilung sortiert.</p>
+        </div>
+        <div id="summary"></div>
+        <div id="progress-box" class="progress-box" role="status" hidden></div>
+        <div class="section-title filter-title">
+          <h2>Filtern nach Laden</h2>
+          <button id="open-filter" type="button" data-action="open-only" class="text-button" aria-pressed="false">Nur offene</button>
+        </div>
+        <div id="filters" class="filters" role="group" aria-label="Ladenfilter"></div>
+        <div id="store-note" hidden></div>
+        <div id="shop-items"></div>
+      </section>
+    </main>
+    <footer id="footer" class="bottom"></footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-caption">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="icon-button" data-action="close" id="close-icon" aria-label="Schliessen"></button>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
