@@ -47,12 +47,12 @@ Die Liste und die Produktauswahl bleiben auf dem Gerät. Bei der Preisabfrage se
 
 ## Mein Beitrag und Lernweg
 
-Ich habe den Einkaufsablauf vorgegeben, die drei Händler ausgewählt und festgelegt, wie man Produkte im Laden filtert, sortiert und abhakt. Bei Einträgen ohne Treffer habe ich eine erneute Suche ohne Mengenangabe vorgeschlagen. Codex hat mich bei der technischen Umsetzung, beim APK-Build und bei der GitHub-Dokumentation unterstützt.
+Ich habe den Einkaufsablauf vorgegeben, die drei Händler ausgewählt und festgelegt, wie man Produkte im Laden filtert, sortiert und abhakt. Bei Einträgen ohne Treffer habe ich eine erneute Suche ohne Mengenangabe vorgeschlagen. Codex hat mich bei der technischen Umsetzung und beim APK-Build unterstützt.
 
 Beim Projekt habe ich gelernt, Packungspreis und Gesamtpreis für den tatsächlichen Bedarf auseinanderzuhalten. Der Test im Android-Emulator hat gezeigt, wie wichtig eine erneute Suche und eine manuelle Eingabe sind, wenn eine Shopabfrage ohne Preis bleibt.
 
 ## Projektstand
 
-Die Screenshots stammen aus Version 1.3 im Android-11-Emulator. Die drei Shops lieferten in diesem Test keine verwertbaren Preise. Die sichtbaren CHF-Beträge wurden als Beispiele manuell eingegeben.
+Die Screenshots stammen aus Version 1.3 im Android-11-Emulator. Bei allen neun Abfragen, je drei für Lidl, Coop und Migros, meldete die App einen Netzwerkfehler. Dadurch konnten keine Live-Preise angezeigt werden. Die genaue Ursache der Netzwerkfehler blieb im Test offen. Die sichtbaren CHF-Beträge sind manuell eingegebene Beispielpreise.
 
 Für einen eigenen Build benötigt [build.sh](build.sh) ein JDK, die Android-SDK-Plattformen 28 und 36.1 sowie die Build-Tools 28.0.3 und 36.0.0. Das Skript prüft den Download von jsoup 1.18.3 und signiert die APK mit einem lokalen Schlüssel.
